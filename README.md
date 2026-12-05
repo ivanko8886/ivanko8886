@@ -1,6 +1,8 @@
-<p align="center">
-  <img width="100%" src="./banner.html" alt="Lava Lamp Banner" />
-</p>
+
+<picture>
+  <img src="assets/banner.svg" width="100%" alt="lava lamp banner">
+</picture>
+
 
 <div align="center">
 
