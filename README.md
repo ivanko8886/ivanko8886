@@ -109,24 +109,13 @@
 
 ---
 
-## 📊 Статистика GitHub
-
-<div align="center">
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=ivanko8886&show_icons=true&theme=tokyonight&hide_border=true&locale=ru)
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=ivanko8886&layout=compact&theme=tokyonight&hide_border=true&locale=ru)
-
-</div>
-
----
 
 ## 📫 Связаться со мной
 
 <div align="center">
 
 
-[![Email](https://img.shields.io/badge/Email-написать-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:myib@bk.ru)
-
+[![Email](https://img.shields.io/badge/Email-myib%40bk.ru-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:myib@bk.ru)
 </div>
 
 ---
