@@ -1,3 +1,42 @@
+<div class="lava-banner">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="blob b4"></span>
+</div>
+
+<style>
+.lava-banner{
+  position:relative; width:100%; height:180px; overflow:hidden;
+  background: radial-gradient(120% 120% at 20% 10%, #1a0b2e 0%, #0b0b1a 45%, #2b0a1f 100%);
+  border-radius:14px;
+  filter: contrast(1.1) saturate(1.2);
+}
+.lava-banner .blob{
+  position:absolute; border-radius:50%;
+  filter: blur(28px);
+  mix-blend-mode: screen;
+  animation: float 14s ease-in-out infinite;
+}
+.b1{ width:340px; height:340px; left:-60px; top:-120px;
+     background: radial-gradient(circle at 40% 40%, #ff5e7e, #ff2e63 60%, transparent 70%); }
+.b2{ width:300px; height:300px; left:28%; top:60px;
+     background: radial-gradient(circle at 40% 40%, #ffb86b, #ff7a18 60%, transparent 70%);
+     animation-delay:-4s; animation-duration:17s; }
+.b3{ width:360px; height:360px; left:55%; top:-140px;
+     background: radial-gradient(circle at 40% 40%, #a06bff, #6a2bff 60%, transparent 70%);
+     animation-delay:-8s; animation-duration:20s; }
+.b4{ width:260px; height:260px; left:80%; top:80px;
+     background: radial-gradient(circle at 40% 40%, #4be1ff, #1f8bff 60%, transparent 70%);
+     animation-delay:-6s; animation-duration:15s; }
+
+@keyframes float{
+  0%,100%{ transform: translate(0,0) scale(1); }
+  30%    { transform: translate(40px,-30px) scale(1.15); }
+  60%    { transform: translate(-30px,20px) scale(0.9); }
+}
+</style>
+
 <div align="center">
 
 # Привет, я Иван 👋
@@ -12,15 +51,15 @@
 
 ---
 
-## 🧑‍💻 Обо мне
+## Обо мне
 
 Выпускник бакалавриата и студент магистратуры **МГТУ им. Н.Э. Баумана** по направлению «Программная инженерия». Кафедра **ИУК4** дала фундаментальную подготовку по полному циклу разработки ПО — от системного программирования и архитектуры ЭВМ до облачных технологий, машинного обучения и проектирования интеллектуальных систем.
 
-- 🔭 Работаю над учебными и практическими проектами в области веб-разработки, баз данных и DevOps
-- 🌱 Углубляю знания в области больших данных, цифровой обработки сигналов, параллельных вычислений и конструирования компиляторов
-- 💼 Проходил практику на **АО «НПП КПЗ "Тайфун"** (Калуга): участвовал в разработке программного проекта, обсуждениях и командной работе
-- 🎯 Ищу позиции **junior/middle**: Python, C++, Java, PHP/Web, Frontend (JS/TS), базы данных, DevOps, 1С, анализ данных и ML
-- ⚡ Отличаюсь системным подходом, ответственностью и готовностью быстро осваивать новые технологии
+-  Работаю над учебными и практическими проектами в области веб-разработки, баз данных и DevOps
+-  Углубляю знания в области больших данных, цифровой обработки сигналов, параллельных вычислений и конструирования компиляторов
+-  Проходил практику на **АО «НПП КПЗ "Тайфун"** (Калуга): участвовал в разработке программного проекта, обсуждениях и командной работе
+-  Ищу позиции **junior/middle**: Python, C++, Java, PHP/Web, Frontend (JS/TS), базы данных, DevOps, 1С, анализ данных и ML
+-  Отличаюсь системным подходом, ответственностью и готовностью быстро осваивать новые технологии
 
 ---
 
@@ -117,15 +156,6 @@
 
 [![Email](https://img.shields.io/badge/Email-написать%20через%20Mail.ru-005FF9?style=for-the-badge&logo=maildotru&logoColor=white)](https://e.mail.ru/compose/?to=myib@bk.ru&subject=Сотрудничество&body=Здравствуйте,%20Иван!)
 
-**Почта:** [myib@bk.ru](mailto:myib@bk.ru)
-</div>
-
----
-
-<div align="center">
-
-### ⚡ «Системный подход, ответственность и готовность быстро осваивать новое»
-
-![Profile Views](https://komarev.com/ghpvc/?username=ivanko8886&color=1f6feb&style=for-the-badge&label=Просмотры+профиля)
 
 </div>
+
