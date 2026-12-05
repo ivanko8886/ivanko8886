@@ -115,7 +115,9 @@
 <div align="center">
 
 
-[![Email](https://img.shields.io/badge/Email-myib%40bk.ru-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:myib@bk.ru)
+[![Email](https://img.shields.io/badge/Email-написать%20письмо-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:myib@bk.ru?subject=Сотрудничество&body=Здравствуйте,%20Иван!)
+
+**Почта:** [myib@bk.ru](mailto:myib@bk.ru)
 </div>
 
 ---
