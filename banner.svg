@@ -1,202 +1,141 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260">
   <defs>
+    <!-- фон -->
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#12081f"/>
-      <stop offset="50%" stop-color="#0a0a14"/>
-      <stop offset="100%" stop-color="#1f0716"/>
+      <stop offset="0%" stop-color="#0a0612"/>
+      <stop offset="55%" stop-color="#160a25"/>
+      <stop offset="100%" stop-color="#200818"/>
     </linearGradient>
-
-    <radialGradient id="glow" cx="50%" cy="100%" r="70%">
-      <stop offset="0%" stop-color="#ff2e63" stop-opacity="0.25"/>
+    <!-- тёплое свечение снизу (нагреватель) -->
+    <radialGradient id="warm" cx="50%" cy="115%" r="85%">
+      <stop offset="0%" stop-color="#ff6b3d" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#ff2e63" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#ff2e63" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- мягкая виньетка вместо обводки -->
-    <radialGradient id="vig" cx="50%" cy="50%" r="75%">
-      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#000" stop-opacity="0.45"/>
-    </radialGradient>
-
-    <radialGradient id="g1" cx="38%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#ffd0dc"/>
-      <stop offset="18%" stop-color="#ff5e7e"/>
-      <stop offset="55%" stop-color="#ff2e63"/>
-      <stop offset="100%" stop-color="#ff2e63" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g2" cx="38%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#ffe0b8"/>
-      <stop offset="18%" stop-color="#ffb86b"/>
-      <stop offset="55%" stop-color="#ff7a18"/>
-      <stop offset="100%" stop-color="#ff7a18" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g3" cx="38%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#d9c2ff"/>
-      <stop offset="18%" stop-color="#a06bff"/>
-      <stop offset="55%" stop-color="#6a2bff"/>
+    <!-- холодное свечение сверху -->
+    <radialGradient id="cool" cx="50%" cy="-15%" r="75%">
+      <stop offset="0%" stop-color="#6a2bff" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="#6a2bff" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="g4" cx="38%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#c2f4ff"/>
-      <stop offset="18%" stop-color="#4be1ff"/>
-      <stop offset="55%" stop-color="#1f8bff"/>
-      <stop offset="100%" stop-color="#1f8bff" stop-opacity="0"/>
-    </radialGradient>
-
-    <filter id="halo" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="10"/>
+    <!-- METABALL: склеивает пересекающиеся капли -->
+    <filter id="goo" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 25 -11"/>
     </filter>
-
-    <radialGradient id="shine" cx="30%" cy="25%" r="35%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    <!-- мягкая виньетка -->
+    <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.5"/>
     </radialGradient>
-
-    <!-- скруглённые углы, как border-radius:14px в CSS-версии -->
-    <clipPath id="frame">
-      <rect width="880" height="260" rx="14"/>
-    </clipPath>
+    <!-- скругление -->
+    <clipPath id="frame"><rect width="880" height="260" rx="14"/></clipPath>
   </defs>
 
   <g clip-path="url(#frame)">
     <rect width="880" height="260" fill="url(#bg)"/>
-    <rect width="880" height="260" fill="url(#glow)"/>
+    <rect width="880" height="260" fill="url(#warm)"/>
+    <rect width="880" height="260" fill="url(#cool)"/>
 
-    <!-- розовая -->
-    <g>
-      <circle cx="150" cy="120" r="86" fill="url(#g1)" filter="url(#halo)" opacity="0.55">
-        <animate attributeName="cx" values="150;240;120;150" dur="14s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="cy" values="120;70;190;120" dur="14s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="r" values="86;100;76;86" dur="14s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
+    <g filter="url(#goo)">
+      <!-- ПАТТЕРН A: подъём → остановка вверху → спуск → остановка внизу -->
+      <!-- keyTimes 0;0.3;0.5;0.8;1 = нагрев/подъём/остывание/спуск -->
+
+      <!-- крупная розовая (медленная, r=56) -->
+      <circle cx="120" cy="235" r="56" fill="#ff2e63">
+        <animate attributeName="cy" values="235;235;70;70;235" dur="24s" repeatCount="indefinite"
+          calcMode="spline" keyTimes="0;0.3;0.5;0.8;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+        <animate attributeName="cx" values="120;140;110;130;120" dur="24s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="56;56;72;72;56" dur="24s" repeatCount="indefinite"
+          calcMode="spline" keyTimes="0;0.3;0.5;0.8;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
       </circle>
-      <circle cx="150" cy="120" r="64" fill="url(#g1)">
-        <animate attributeName="cx" values="150;240;120;150" dur="14s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="cy" values="120;70;190;120" dur="14s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="r" values="64;78;56;64" dur="14s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
+      <!-- «дочерняя» розовая: отстаёт на 4с → то сливается, то отделяется -->
+      <circle cx="140" cy="235" r="26" fill="#ff5e7e">
+        <animate attributeName="cy" values="235;235;80;80;235" dur="24s" repeatCount="indefinite"
+          begin="-4s" calcMode="spline" keyTimes="0;0.3;0.5;0.8;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+        <animate attributeName="cx" values="140;160;125;155;140" dur="24s" repeatCount="indefinite" begin="-4s"/>
       </circle>
-      <circle cx="135" cy="100" r="22" fill="url(#shine)">
-        <animate attributeName="cx" values="135;225;105;135" dur="14s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="cy" values="100;50;170;100" dur="14s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
+
+      <!-- средняя оранжевая (r=44, быстрее — закон Стокса) -->
+      <circle cx="310" cy="235" r="44" fill="#ff7a18">
+        <animate attributeName="cy" values="235;235;60;60;235" dur="18s" repeatCount="indefinite"
+          begin="-7s" calcMode="spline" keyTimes="0;0.3;0.5;0.8;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+        <animate attributeName="cx" values="310;285;335;310" dur="18s" repeatCount="indefinite" begin="-7s"/>
+        <animate attributeName="r" values="44;44;58;58;44" dur="18s" repeatCount="indefinite" begin="-7s"
+          calcMode="spline" keyTimes="0;0.3;0.5;0.8;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+      </circle>
+      <circle cx="330" cy="235" r="20" fill="#ffb86b">
+        <animate attributeName="cy" values="235;235;75;75;235" dur="18s" repeatCount="indefinite"
+          begin="-11s" calcMode="spline" keyTimes="0;0.3;0.5;0.8;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+        <animate attributeName="cx" values="330;350;315;340;330" dur="18s" repeatCount="indefinite" begin="-11s"/>
+      </circle>
+
+      <!-- крупная фиолетовая (r=58, самая медленная) -->
+      <circle cx="500" cy="235" r="58" fill="#6a2bff">
+        <animate attributeName="cy" values="235;235;55;55;235" dur="28s" repeatCount="indefinite"
+          begin="-10s" calcMode="spline" keyTimes="0;0.3;0.5;0.8;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+        <animate attributeName="cx" values="500;520;480;510;500" dur="28s" repeatCount="indefinite" begin="-10s"/>
+        <animate attributeName="r" values="58;58;74;74;58" dur="28s" repeatCount="indefinite" begin="-10s"
+          calcMode="spline" keyTimes="0;0.3;0.5;0.8;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+      </circle>
+      <circle cx="480" cy="235" r="28" fill="#a06bff">
+        <animate attributeName="cy" values="235;235;70;70;235" dur="28s" repeatCount="indefinite"
+          begin="-15s" calcMode="spline" keyTimes="0;0.3;0.5;0.8;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+        <animate attributeName="cx" values="480;460;500;475;480" dur="28s" repeatCount="indefinite" begin="-15s"/>
+      </circle>
+
+      <!-- голубая (r=46) -->
+      <circle cx="700" cy="235" r="46" fill="#1f8bff">
+        <animate attributeName="cy" values="235;235;65;65;235" dur="20s" repeatCount="indefinite"
+          begin="-3s" calcMode="spline" keyTimes="0;0.3;0.5;0.8;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+        <animate attributeName="cx" values="700;680;720;700" dur="20s" repeatCount="indefinite" begin="-3s"/>
+        <animate attributeName="r" values="46;46;60;60;46" dur="20s" repeatCount="indefinite" begin="-3s"
+          calcMode="spline" keyTimes="0;0.3;0.5;0.8;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+      </circle>
+      <circle cx="720" cy="235" r="22" fill="#4be1ff">
+        <animate attributeName="cy" values="235;235;85;85;235" dur="20s" repeatCount="indefinite"
+          begin="-8s" calcMode="spline" keyTimes="0;0.3;0.5;0.8;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+        <animate attributeName="cx" values="720;740;700;725;720" dur="20s" repeatCount="indefinite" begin="-8s"/>
+      </circle>
+
+      <!-- «бродяги» без остановок — оживляют середину -->
+      <circle cx="400" cy="130" r="24" fill="#ff3d5c">
+        <animate attributeName="cy" values="200;90;150;200" dur="14s" repeatCount="indefinite"
+          calcMode="spline" keyTimes="0;0.35;0.7;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+        <animate attributeName="cx" values="400;425;380;400" dur="14s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="600" cy="140" r="22" fill="#5c5cff">
+        <animate attributeName="cy" values="180;100;160;180" dur="15s" repeatCount="indefinite"
+          begin="-6s" calcMode="spline" keyTimes="0;0.35;0.7;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+        <animate attributeName="cx" values="600;620;580;600" dur="15s" repeatCount="indefinite" begin="-6s"/>
+      </circle>
+      <!-- маленький пузырёк ускоряется (Стокс) -->
+      <circle cx="250" cy="120" r="14" fill="#ff9eb5">
+        <animate attributeName="cy" values="170;60;120;170" dur="11s" repeatCount="indefinite"
+          begin="-4s" calcMode="spline" keyTimes="0;0.4;0.7;1"
+          keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1"/>
+        <animate attributeName="cx" values="250;265;235;250" dur="11s" repeatCount="indefinite" begin="-4s"/>
       </circle>
     </g>
 
-    <!-- оранжевая -->
-    <g>
-      <circle cx="340" cy="180" r="76" fill="url(#g2)" filter="url(#halo)" opacity="0.55">
-        <animate attributeName="cx" values="340;410;290;340" dur="17s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="cy" values="180;100;210;180" dur="17s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="r" values="76;62;88;76" dur="17s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-      </circle>
-      <circle cx="340" cy="180" r="56" fill="url(#g2)">
-        <animate attributeName="cx" values="340;410;290;340" dur="17s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="cy" values="180;100;210;180" dur="17s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="r" values="56;44;66;56" dur="17s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-      </circle>
-      <circle cx="325" cy="160" r="18" fill="url(#shine)">
-        <animate attributeName="cx" values="325;395;275;325" dur="17s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="cy" values="160;80;190;160" dur="17s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-      </circle>
-    </g>
-
-    <!-- фиолетовая -->
-    <g>
-      <circle cx="550" cy="100" r="92" fill="url(#g3)" filter="url(#halo)" opacity="0.55">
-        <animate attributeName="cx" values="550;470;620;550" dur="20s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="cy" values="100;190;50;100" dur="20s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="r" values="92;106;80;92" dur="20s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-      </circle>
-      <circle cx="550" cy="100" r="68" fill="url(#g3)">
-        <animate attributeName="cx" values="550;470;620;550" dur="20s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="cy" values="100;190;50;100" dur="20s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="r" values="68;82;58;68" dur="20s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-      </circle>
-      <circle cx="535" cy="80" r="22" fill="url(#shine)">
-        <animate attributeName="cx" values="535;455;605;535" dur="20s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="cy" values="80;170;30;80" dur="20s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-      </circle>
-    </g>
-
-    <!-- голубая -->
-    <g>
-      <circle cx="740" cy="160" r="72" fill="url(#g4)" filter="url(#halo)" opacity="0.55">
-        <animate attributeName="cx" values="740;680;790;740" dur="15s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="cy" values="160;80;200;160" dur="15s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="r" values="72;58;84;72" dur="15s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-      </circle>
-      <circle cx="740" cy="160" r="52" fill="url(#g4)">
-        <animate attributeName="cx" values="740;680;790;740" dur="15s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="cy" values="160;80;200;160" dur="15s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="r" values="52;40;62;52" dur="15s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-      </circle>
-      <circle cx="725" cy="140" r="16" fill="url(#shine)">
-        <animate attributeName="cx" values="725;665;775;725" dur="15s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-        <animate attributeName="cy" values="140;60;180;140" dur="15s" repeatCount="indefinite"
-                 calcMode="spline" keyTimes="0;0.33;0.66;1"
-                 keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
-      </circle>
-    </g>
-
+    <!-- виньетка для глубины -->
     <rect width="880" height="260" fill="url(#vig)"/>
   </g>
 </svg>
