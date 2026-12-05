@@ -1,62 +1,132 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1a0b2e"/>
-      <stop offset="55%" stop-color="#0b0b1a"/>
-      <stop offset="100%" stop-color="#2b0a1f"/>
+    <!-- фон -->
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#12081f"/>
+      <stop offset="50%" stop-color="#0a0a14"/>
+      <stop offset="100%" stop-color="#1f0716"/>
     </linearGradient>
-    <radialGradient id="g1" cx="40%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#ff5e7e"/>
-      <stop offset="60%" stop-color="#ff2e63"/>
+
+    <!-- свечение снизу -->
+    <radialGradient id="glow" cx="50%" cy="100%" r="70%">
+      <stop offset="0%" stop-color="#ff2e63" stop-opacity="0.25"/>
       <stop offset="100%" stop-color="#ff2e63" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="g2" cx="40%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#ffb86b"/>
-      <stop offset="60%" stop-color="#ff7a18"/>
+
+    <!-- градиенты капель (ядро + ореол) -->
+    <radialGradient id="g1" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffd0dc"/>
+      <stop offset="18%" stop-color="#ff5e7e"/>
+      <stop offset="55%" stop-color="#ff2e63"/>
+      <stop offset="100%" stop-color="#ff2e63" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffe0b8"/>
+      <stop offset="18%" stop-color="#ffb86b"/>
+      <stop offset="55%" stop-color="#ff7a18"/>
       <stop offset="100%" stop-color="#ff7a18" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="g3" cx="40%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#a06bff"/>
-      <stop offset="60%" stop-color="#6a2bff"/>
+    <radialGradient id="g3" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#d9c2ff"/>
+      <stop offset="18%" stop-color="#a06bff"/>
+      <stop offset="55%" stop-color="#6a2bff"/>
       <stop offset="100%" stop-color="#6a2bff" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="g4" cx="40%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#4be1ff"/>
-      <stop offset="60%" stop-color="#1f8bff"/>
+    <radialGradient id="g4" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#c2f4ff"/>
+      <stop offset="18%" stop-color="#4be1ff"/>
+      <stop offset="55%" stop-color="#1f8bff"/>
       <stop offset="100%" stop-color="#1f8bff" stop-opacity="0"/>
     </radialGradient>
-    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="14"/>
+
+    <!-- лёгкое размытие только для ореола (не для ядра) -->
+    <filter id="halo" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
     </filter>
+
+    <!-- «стеклянный» блик -->
+    <radialGradient id="shine" cx="30%" cy="25%" r="35%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
+  <!-- фон -->
   <rect width="880" height="260" fill="url(#bg)"/>
+  <rect width="880" height="260" fill="url(#glow)"/>
 
-  <!-- розовый blob -->
-  <circle cx="140" cy="110" r="80" fill="url(#g1)" filter="url(#soft)">
-    <animate attributeName="cx" values="140;230;110;140" dur="14s" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="110;60;180;110" dur="14s" repeatCount="indefinite"/>
-    <animate attributeName="r"   values="80;96;70;80"    dur="14s" repeatCount="indefinite"/>
-  </circle>
+  <!-- ===== капля 1: розовая ===== -->
+  <g>
+    <circle cx="150" cy="120" r="86" fill="url(#g1)" filter="url(#halo)" opacity="0.55">
+      <animate attributeName="cx" values="150;240;120;150" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="120;70;190;120"  dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="r"   values="86;100;76;86"   dur="14s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="150" cy="120" r="64" fill="url(#g1)">
+      <animate attributeName="cx" values="150;240;120;150" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="120;70;190;120"  dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="r"   values="64;78;56;64"    dur="14s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="135" cy="100" r="22" fill="url(#shine)">
+      <animate attributeName="cx" values="135;225;105;135" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="100;50;170;100"  dur="14s" repeatCount="indefinite"/>
+    </circle>
+  </g>
 
-  <!-- оранжевый blob -->
-  <circle cx="330" cy="170" r="70" fill="url(#g2)" filter="url(#soft)">
-    <animate attributeName="cx" values="330;400;280;330" dur="17s" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="170;90;200;170"  dur="17s" repeatCount="indefinite"/>
-    <animate attributeName="r"   values="70;58;82;70"    dur="17s" repeatCount="indefinite"/>
-  </circle>
+  <!-- ===== капля 2: оранжевая ===== -->
+  <g>
+    <circle cx="340" cy="180" r="76" fill="url(#g2)" filter="url(#halo)" opacity="0.55">
+      <animate attributeName="cx" values="340;410;290;340" dur="17s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="180;100;210;180"  dur="17s" repeatCount="indefinite"/>
+      <animate attributeName="r"   values="76;62;88;76"     dur="17s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="340" cy="180" r="56" fill="url(#g2)">
+      <animate attributeName="cx" values="340;410;290;340" dur="17s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="180;100;210;180"  dur="17s" repeatCount="indefinite"/>
+      <animate attributeName="r"   values="56;44;66;56"     dur="17s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="325" cy="160" r="18" fill="url(#shine)">
+      <animate attributeName="cx" values="325;395;275;325" dur="17s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="160;80;190;160"  dur="17s" repeatCount="indefinite"/>
+    </circle>
+  </g>
 
-  <!-- фиолетовый blob -->
-  <circle cx="540" cy="90" r="85" fill="url(#g3)" filter="url(#soft)">
-    <animate attributeName="cx" values="540;460;610;540" dur="20s" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="90;180;40;90"    dur="20s" repeatCount="indefinite"/>
-    <animate attributeName="r"   values="85;100;75;85"   dur="20s" repeatCount="indefinite"/>
-  </circle>
+  <!-- ===== капля 3: фиолетовая ===== -->
+  <g>
+    <circle cx="550" cy="100" r="92" fill="url(#g3)" filter="url(#halo)" opacity="0.55">
+      <animate attributeName="cx" values="550;470;620;550" dur="20s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="100;190;50;100"    dur="20s" repeatCount="indefinite"/>
+      <animate attributeName="r"   values="92;106;80;92"    dur="20s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="550" cy="100" r="68" fill="url(#g3)">
+      <animate attributeName="cx" values="550;470;620;550" dur="20s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="100;190;50;100"    dur="20s" repeatCount="indefinite"/>
+      <animate attributeName="r"   values="68;82;58;68"     dur="20s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="535" cy="80" r="22" fill="url(#shine)">
+      <animate attributeName="cx" values="535;455;605;535" dur="20s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="80;170;30;80"    dur="20s" repeatCount="indefinite"/>
+    </circle>
+  </g>
 
-  <!-- голубой blob -->
-  <circle cx="740" cy="150" r="65" fill="url(#g4)" filter="url(#soft)">
-    <animate attributeName="cx" values="740;680;790;740" dur="15s" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="150;70;190;150"  dur="15s" repeatCount="indefinite"/>
-    <animate attributeName="r"   values="65;52;76;65"    dur="15s" repeatCount="indefinite"/>
-  </circle>
+  <!-- ===== капля 4: голубая ===== -->
+  <g>
+    <circle cx="740" cy="160" r="72" fill="url(#g4)" filter="url(#halo)" opacity="0.55">
+      <animate attributeName="cx" values="740;680;790;740" dur="15s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="160;80;200;160"  dur="15s" repeatCount="indefinite"/>
+      <animate attributeName="r"   values="72;58;84;72"     dur="15s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="740" cy="160" r="52" fill="url(#g4)">
+      <animate attributeName="cx" values="740;680;790;740" dur="15s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="160;80;200;160"  dur="15s" repeatCount="indefinite"/>
+      <animate attributeName="r"   values="52;40;62;52"     dur="15s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="725" cy="140" r="16" fill="url(#shine)">
+      <animate attributeName="cx" values="725;665;775;725" dur="15s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="140;60;180;140"  dur="15s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- лёгкая виньетка по краям для глубины -->
+  <rect width="880" height="260" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="40"/>
 </svg>
