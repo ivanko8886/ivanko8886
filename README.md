@@ -174,5 +174,4 @@
 
 
 </div>
-<img src="./matrix.svg" width="100%" alt="lava lamp banner">
-
+![Matrix animation](https://<ivanko8886>.github.io/<ivanko8886>/asset/matrix.svg)
