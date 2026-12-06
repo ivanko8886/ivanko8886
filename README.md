@@ -174,5 +174,6 @@
 
 
 </div>
-<img src="docs/matrix.svg" width="100%" alt="Matrix animation">
+
+<img src="https://<ivanko8886>.github.io/<ivanko8886>/docs/matrix.svg" width="100%" alt="Matrix digital rain animation">
 
