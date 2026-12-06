@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Rain</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            overflow: hidden; /* Убираем полосы прокрутки */
+        }
+        svg {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<svg id="matrixRoot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" height="100%"
+     preserveAspectRatio="xMidYMid slice" style="background:#000;display:block">
+  <defs>
+    <linearGradient id="colFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#00ff41" stop-opacity="0"/>
+      <stop offset="0.28" stop-color="#00ff41" stop-opacity="0.06"/>
+      <stop offset="0.58" stop-color="#00ff41" stop-opacity="0.30"/>
+      <stop offset="0.82" stop-color="#38ff6a" stop-opacity="0.65"/>
+      <stop offset="0.93" stop-color="#8dffab" stop-opacity="0.95"/>
+      <stop offset="0.98" stop-color="#e8fff0" stop-opacity="1"/>
+      <stop offset="1"    stop-color="#ffffff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="colFadeUp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.02" stop-color="#e8fff0" stop-opacity="1"/>
+      <stop offset="0.07" stop-color="#8dffab" stop-opacity="0.95"/>
+      <stop offset="0.18" stop-color="#38ff6a" stop-opacity="0.65"/>
+      <stop offset="0.42" stop-color="#00ff41" stop-opacity="0.30"/>
+      <stop offset="0.72" stop-color="#00ff41" stop-opacity="0.06"/>
+      <stop offset="1"    stop-color="#00ff41" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="bg" cx="50%" cy="45%" r="78%">
+      <stop offset="0"   stop-color="#04170c"/>
+      <stop offset="0.6" stop-color="#010803"/>
+      <stop offset="1"   stop-color="#000000"/>
+    </radialGradient>
+
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="52%"  stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.92"/>
+    </radialGradient>
+
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000" opacity="0.38"/>
+    </pattern>
+    <pattern id="scanFat" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="3" fill="#000" opacity="0.55"/>
+    </pattern>
+
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- СИЛЬНЫЙ RGB-сплит (хроматическая аберрация) -->
+    <filter id="rgbHeavy" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="b"/>
+      <feOffset in="SourceGraphic" dx="6" dy="0" result="offR"/>
+      <feColorMatrix in="offR" type="matrix"
+        values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rOnly"/>
+      <feOffset in="SourceGraphic" dx="-6" dy="0" result="offB"/>
+      <feColorMatrix in="offB" type="matrix"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bOnly"/>
+      <feOffset in="SourceGraphic" dx="0" dy="2" result="offG"/>
+      <feColorMatrix in="offG" type="matrix"
+        values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0.85 0" result="gOnly"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="rOnly"/>
+        <feMergeNode in="bOnly"/>
+        <feMergeNode in="gOnly"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="vhsNoise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch">
+        <animate attributeName="seed" from="0" to="200" dur="0.25s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.55"/>
+      </feComponentTransfer>
+    </filter>
+
+    <filter id="blockNoise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.7" numOctaves="1" seed="11" stitchTiles="stitch">
+        <animate attributeName="seed" from="0" to="50" dur="0.18s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="discrete" tableValues="0 0 0.85 0 0 0.6 0 0"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <style><![CDATA[
+    .col { animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
+    @keyframes fallDown { from { transform: translateY(-740px); } to { transform: translateY(740px); } }
+    @keyframes fallUp   { from { transform: translateY(740px); }  to { transform: translateY(-740px); } }
+    .col-down { animation-name: fallDown; }
+    .col-up   { animation-name: fallUp; }
+    /* Полная заморозка кадра — эффект «зависшего» битого экрана */
+    .freeze .col { animation-play-state: paused; }
+  ]]></style>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+
+  <!-- Цифровой дождь. На эту группу ссылаются рваные срезы через <use>. -->
+  <g id="colsWrap">
+    <g id="cols" filter="url(#glow)"></g>
+  </g>
+
+  <!-- Слой «битых» рваных срезов экрана -->
+  <g id="glitchSlices" pointer-events="none"></g>
+
+  <!-- Цветные глитч-полосы CP2077 -->
+  <g id="glitchBands" pointer-events="none"></g>
+
+  <!-- Крупный блочный шум -->
+  <rect id="blockNoiseRect" width="1200" height="800" filter="url(#blockNoise)" opacity="0.16" pointer-events="none"/>
+  <!-- Мелкий VHS-шум -->
+  <rect width="1200" height="800" filter="url(#vhsNoise)" opacity="0.20" pointer-events="none"/>
+  <!-- Интерлейс -->
+  <rect id="interlaceRect" width="1200" height="800" fill="url(#scanFat)" opacity="0.35" pointer-events="none"/>
+  <rect width="1200" height="800" fill="url(#scan)" opacity="0.45" pointer-events="none"/>
+
+  <!-- Полноэкранные цветовые вспышки -->
+  <g id="flashLayer" pointer-events="none"></g>
+
+  <rect width="1200" height="800" fill="url(#vig)" pointer-events="none"/>
+
+  <script><![CDATA[
+  (function(){
+    var NS = 'http://www.w3.org/2000/svg';
+    var W = 1200, H = 800;
+    var COLS = 32, SPACING = 37, N = 34, LH = 21, FS = 18;
+
+    var SYMBOLS = [
+      '0','1','2','3','4','5','6','7','8','9',
+      'ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ','サ','シ','ス','セ','ソ',
+      '⬡','⬢','◈','✦','⌬','⏣','▣','▤','▥','▦','▧','▨','▩',
+      '░','▒','▓','█','▌','▐','╳','╱','╲','║','╔','╗','╚','╝',
+      'Ψ','Ω','λ','Ξ','⊕','⊗','⊘','◉','◊','◌','∆','∅','∞','≈',
+      '$','¥','€','₿','%','&','@','#','?','!','*','=','+','-'
+    ];
+    function rndSym(){ return SYMBOLS[(Math.random()*SYMBOLS.length)|0]; }
+    function pick(a){ return a[(Math.random()*a.length)|0]; }
+    function rnd(min,max){ return min + Math.random()*(max-min); }
+
+    var svgRoot       = document.getElementById('matrixRoot');
+    var defsEl        = svgRoot.querySelector('defs');
+    var g             = document.getElementById('cols');
+    var colsWrap      = document.getElementById('colsWrap');
+    var glitchBands   = document.getElementById('glitchBands');
+    var glitchSlices  = document.getElementById('glitchSlices');
+    var flashG        = document.getElementById('flashLayer');
+    var trackBar      = null; // больше нет
+    var interlace     = document.getElementById('interlaceRect');
+    var allSpans      = [];
+
+    // ================== КОЛОННЫ ==================
+    for (var i = 0; i < COLS; i++) {
+      var x = 17 + i * SPACING;
+      var isUp = Math.random() < 0.35;
+
+      var t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', x);
+      t.setAttribute('y', 0);
+      t.setAttribute('font-family', 'Consolas, Menlo, "Courier New", monospace');
+      t.setAttribute('font-size', FS);
+      t.setAttribute('font-weight', '700');
+      t.setAttribute('fill', isUp ? 'url(#colFadeUp)' : 'url(#colFade)');
+      t.setAttribute('class', 'col ' + (isUp ? 'col-up' : 'col-down'));
+      t.setAttribute('text-rendering', 'optimizeSpeed');
+
+      for (var j = 0; j < N; j++) {
+        var s = document.createElementNS(NS, 'tspan');
+        s.setAttribute('x', x);
+        if (j > 0) s.setAttribute('dy', LH);
+        s.textContent = String((Math.random()*10)|0);
+        t.appendChild(s);
+        allSpans.push({ el: s, countdown: 1 + ((Math.random()*10)|0) });
+      }
+
+      var dur = 21 + Math.random() * 24; // 3x медленнее
+      t.style.animationDuration = dur.toFixed(2) + 's';
+      t.style.animationDelay = (-Math.random() * dur).toFixed(2) + 's';
+
+      g.appendChild(t);
+    }
+
+    // ================== СМЕНА СИМВОЛОВ ==================
+    setInterval(function(){
+      for (var i = 0; i < allSpans.length; i++) {
+        var sp = allSpans[i];
+        sp.countdown--;
+        if (sp.countdown <= 0) {
+          sp.el.textContent = rndSym();
+          sp.countdown = 1 + ((Math.random()*10)|0);
+        }
+      }
+    }, 110);
+
+    // ================== CYBERPUNK 2077 GLITCH ==================
+    var CP_COLORS = ['#00f0ff','#ff00e5','#fcee0a','#ff003c','#00ff41','#c400ff','#ffffff'];
+    var sliceId = 0;
+    var activeSlices = 0;
+    var MAX_SLICES = 6;
+
+    // ---- 1. Цветные глитч-полосы ----
+    function makeBand(strong) {
+      var r = document.createElementNS(NS, 'rect');
+      var h = strong ? rnd(10, 60) : rnd(3, 22);
+      var y = Math.random()*H;
+      var w = rnd(200, 1400);
+      var x = Math.random()*W - w/2;
+      r.setAttribute('x', x);
+      r.setAttribute('y', y);
+      r.setAttribute('width', w);
+      r.setAttribute('height', h);
+      r.setAttribute('fill', pick(CP_COLORS));
+      r.setAttribute('opacity', '0');
+      glitchBands.appendChild(r);
+
+      var anim = document.createElementNS(NS, 'animate');
+      anim.setAttribute('attributeName', 'opacity');
+      anim.setAttribute('values', strong ? '0;0.95;0.2;0.85;0.05;0.7;0' : '0;0.6;0.1;0.45;0');
+      anim.setAttribute('dur', rnd(0.08, 0.25).toFixed(2) + 's');
+      anim.setAttribute('fill', 'freeze');
+      r.appendChild(anim);
+
+      var anim2 = document.createElementNS(NS, 'animate');
+      anim2.setAttribute('attributeName', 'x');
+      var x2 = x + (Math.random()-0.5) * (strong ? 400 : 200);
+      anim2.setAttribute('values', x + ';' + x2 + ';' + x);
+      anim2.setAttribute('dur', anim.getAttribute('dur'));
+      anim2.setAttribute('fill', 'freeze');
+      r.appendChild(anim2);
+
+      setTimeout(function(){ try{ glitchBands.removeChild(r); }catch(e){} }, 600);
+    }
+
+    // ---- 2. Блочные куски ----
+    function makeBlock() {
+      var bx = Math.random()*W;
+      var by = Math.random()*H;
+      var bw = rnd(20, 180);
+      var bh = rnd(4, 40);
+      var r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', bx);
+      r.setAttribute('y', by);
+      r.setAttribute('width', bw);
+      r.setAttribute('height', bh);
+      r.setAttribute('fill', pick(CP_COLORS));
+      r.setAttribute('opacity', '0');
+      glitchSlices.appendChild(r);
+
+      var a = document.createElementNS(NS, 'animate');
+      a.setAttribute('attributeName','opacity');
+      a.setAttribute('values','0;0.9;0;0.7;0');
+      a.setAttribute('dur', rnd(0.06,0.18).toFixed(2)+'s');
+      a.setAttribute('fill','freeze');
+      r.appendChild(a);
+
+      setTimeout(function(){ try{ glitchSlices.removeChild(r); }catch(e){} }, 400);
+    }
+
+    // ---- 3. Рваные срезы экрана (главный эффект «битого дисплея») ----
+    function breakSlice() {
+      if (activeSlices >= MAX_SLICES) return;
+
+      var type = Math.random();
+      var y = Math.random() * H;
+      var h = 6 + Math.random() * 100;
+
+      if (type < 0.55) {
+        // Сдвинутый срез дождя — как будто часть экрана «поехала»
+        var id = 'gslice' + (sliceId++);
+        var cp = document.createElementNS(NS, 'clipPath');
+        cp.setAttribute('id', id);
+        var cr = document.createElementNS(NS, 'rect');
+        cr.setAttribute('x', 0);
+        cr.setAttribute('y', y);
+        cr.setAttribute('width', W);
+        cr.setAttribute('height', h);
+        cp.appendChild(cr);
+        defsEl.appendChild(cp);
+
+        var use = document.createElementNS(NS, 'use');
+        use.setAttribute('href', '#colsWrap');
+        use.setAttribute('clip-path', 'url(#' + id + ')');
+        var dx = (Math.random() - 0.5) * 360;
+        var dy = (Math.random() - 0.5) * 30;
+        use.setAttribute('transform', 'translate(' + dx.toFixed(1) + ',' + dy.toFixed(1) + ')');
+        use.setAttribute('opacity', '0.95');
+
+        if (Math.random() < 0.65) {
+          var hue = Math.floor(Math.random() * 360);
+          use.style.filter = 'hue-rotate(' + hue + 'deg)';
+        }
+
+        glitchSlices.appendChild(use);
+        activeSlices++;
+        setTimeout(function() {
+          try { glitchSlices.removeChild(use); } catch(e){}
+          try { defsEl.removeChild(cp); } catch(e){}
+          activeSlices--;
+        }, 100 + Math.random() * 200);
+
+      } else if (type < 0.78) {
+        // Чёрная полоса — «выбитые» строки
+        var br = document.createElementNS(NS, 'rect');
+        br.setAttribute('x', 0);
+        br.setAttribute('y', y);
+        br.setAttribute('width', W);
+        br.setAttribute('height', h);
+        br.setAttribute('fill', '#000');
+        br.setAttribute('opacity', '0');
+        glitchSlices.appendChild(br);
+        var a = document.createElementNS(NS, 'animate');
+        a.setAttribute('attributeName', 'opacity');
+        a.setAttribute('values', '0;1;0.2;1;0');
+        a.setAttribute('dur', (0.06 + Math.random() * 0.12).toFixed(2) + 's');
+        a.setAttribute('fill', 'freeze');
+        br.appendChild(a);
+        setTimeout(function() { try { glitchSlices.removeChild(br); } catch(e){} }, 350);
+
+      } else {
+        // Шумовой срез
+        var nr = document.createElementNS(NS, 'rect');
+        nr.setAttribute('x', 0);
+        nr.setAttribute('y', y);
+        nr.setAttribute('width', W);
+        nr.setAttribute('height', h);
+        nr.setAttribute('filter', 'url(#vhsNoise)');
+        nr.setAttribute('opacity', '0');
+        glitchSlices.appendChild(nr);
+        var a2 = document.createElementNS(NS, 'animate');
+        a2.setAttribute('attributeName', 'opacity');
+        a2.setAttribute('values', '0;0.9;0');
+        a2.setAttribute('dur', (0.08 + Math.random() * 0.15).toFixed(2) + 's');
+        a2.setAttribute('fill', 'freeze');
+        nr.appendChild(a2);
+        setTimeout(function() { try { glitchSlices.removeChild(nr); } catch(e){} }, 350);
+      }
+    }
+
+    // ---- 4. Тряска колонн ----
+    var shakeActive = false;
+    function shakeCols(power) {
+      if (shakeActive) return;
+      shakeActive = true;
+      var n = 0;
+      var id = setInterval(function(){
+        var dx = (Math.random()-0.5) * power;
+        var dy = (Math.random()-0.5) * power * 0.4;
+        colsWrap.setAttribute('transform', 'translate(' + dx.toFixed(1) + ',' + dy.toFixed(1) + ')');
+        n++;
+        if (n >= 6) {
+          clearInterval(id);
+          colsWrap.removeAttribute('transform');
+          shakeActive = false;
+        }
+      }, 28);
+    }
+
+    // ---- 5. RGB-сплит ----
+    var rgbActive = false;
+    function triggerRGB(durationMs) {
+      if (rgbActive) return;
+      rgbActive = true;
+      g.setAttribute('filter', 'url(#rgbHeavy)');
+      setTimeout(function(){
+        g.setAttribute('filter', 'url(#glow)');
+        rgbActive = false;
+      }, durationMs || rnd(90, 260));
+    }
+
+    // ---- 6. Полноэкранная цветная вспышка ----
+    function flash() {
+      var r = document.createElementNS(NS, 'rect');
+      r.setAttribute('width', W);
+      r.setAttribute('height', H);
+      r.setAttribute('fill', pick(CP_COLORS));
+      r.setAttribute('opacity', '0');
+      flashG.appendChild(r);
+      var a = document.createElementNS(NS, 'animate');
+      a.setAttribute('attributeName','opacity');
+      a.setAttribute('values','0;0.35;0;0.22;0;0.15;0');
+      a.setAttribute('dur','0.22s');
+      a.setAttribute('fill','freeze');
+      r.appendChild(a);
+      setTimeout(function(){ try{ flashG.removeChild(r); }catch(e){} }, 500);
+    }
+
+    // ---- 7. Заморозка кадра (frozen frame) ----
+    var isFrozen = false;
+    function freezeFrame() {
+      if (isFrozen) return;
+      isFrozen = true;
+      svgRoot.classList.add('freeze');
+      setTimeout(function(){
+        svgRoot.classList.remove('freeze');
+        isFrozen = false;
+      }, 60 + Math.random() * 140);
+    }
+
+    // ---- 8. Мигание (flicker) ----
+    // Кратковременное падение яркости / сдвиг тона / инверсия всего экрана.
+    function flicker() {
+      var r = Math.random();
+      if (r < 0.4) {
+        svgRoot.style.opacity = '0.55';
+        setTimeout(function(){ svgRoot.style.opacity = ''; }, 40 + Math.random() * 60);
+      } else if (r < 0.7) {
+        var hue = Math.floor(Math.random() * 360);
+        svgRoot.style.filter = 'hue-rotate(' + hue + 'deg)';
+        setTimeout(function(){ svgRoot.style.filter = ''; }, 50 + Math.random() * 100);
+      } else {
+        svgRoot.style.filter = 'invert(1)';
+        setTimeout(function(){ svgRoot.style.filter = ''; }, 30 + Math.random() * 50);
+      }
+    }
+
+    // ---- 9. Сбой интерлейса ----
+    function interlaceBurst() {
+      interlace.setAttribute('opacity', '0.85');
+      setTimeout(function(){ interlace.setAttribute('opacity', '0.35'); }, rnd(40, 150));
+    }
+
+    // ---- Планировщик (нервный, плотный) ----
+    function scheduleGlitch() {
+      var r = Math.random();
+
+      var bands = 1 + ((Math.random()*4)|0);
+      for (var i = 0; i < bands; i++) setTimeout(makeBand, i*40 + Math.random()*80);
+
+      if (r < 0.7) {
+        var blocks = 1 + ((Math.random()*4)|0);
+        for (var k = 0; k < blocks; k++) setTimeout(makeBlock, Math.random()*120);
+      }
+
+      if (Math.random() < 0.65) triggerRGB();
+      if (Math.random() < 0.55) shakeCols(6 + Math.random()*10);
+      if (Math.random() < 0.22) flash();
+
+      // НОВОЕ: рваные срезы «битого» экрана — пачкой
+      if (Math.random() < 0.85) {
+        var slices = 1 + ((Math.random()*3)|0);
+        for (var s = 0; s < slices; s++) setTimeout(breakSlice, s*50 + Math.random()*100);
+      }
+
+      // НОВОЕ: заморозка кадра
+      if (Math.random() < 0.4) freezeFrame();
+      // НОВОЕ: мигание
+      if (Math.random() < 0.55) flicker();
+      // Интерлейс-сбой
+      if (Math.random() < 0.5) interlaceBurst();
+
+      setTimeout(scheduleGlitch, 260 + Math.random()*900);
+    }
+    scheduleGlitch();
+
+    // Постоянное микро-дрожание и микро-мигание — «дыхание» неонового экрана
+    setInterval(function(){
+      if (!shakeActive && Math.random() < 0.4) {
+        var dx = (Math.random()-0.5) * 2;
+        var dy = (Math.random()-0.5) * 1;
+        colsWrap.setAttribute('transform', 'translate(' + dx.toFixed(1) + ',' + dy.toFixed(1) + ')');
+        setTimeout(function(){ colsWrap.removeAttribute('transform'); }, 60);
+      }
+    }, 700);
+
+    setInterval(function(){
+      if (Math.random() < 0.3 && !svgRoot.style.opacity) {
+        svgRoot.style.opacity = (0.82 + Math.random() * 0.18).toFixed(2);
+        setTimeout(function(){ svgRoot.style.opacity = ''; }, 20 + Math.random() * 40);
+      }
+    }, 400);
+  })();
+  ]]></script>
+</svg>
+<svg id="matrixRoot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" height="100%"
+     preserveAspectRatio="xMidYMid slice" style="background:#000;display:block">
+</svg>
+
+</body>
+</html>
