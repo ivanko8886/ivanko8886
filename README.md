@@ -174,4 +174,5 @@
 
 
 </div>
-![Matrix animation](docs/matrix.svg)
+<img src="docs/matrix.svg" width="100%" alt="Matrix animation">
+
