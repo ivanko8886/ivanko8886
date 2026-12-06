@@ -174,4 +174,5 @@
 
 
 </div>
+<img src="./matrix.svg" width="100%" alt="lava lamp banner">
 
