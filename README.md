@@ -175,4 +175,4 @@
 
 </div>
 
-<img src="./matrix.gif" width="100%" alt="Matrix animation">
+![Matrix animation](./matrix.gif)
