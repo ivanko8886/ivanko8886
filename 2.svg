@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 500" width="1200" height="500"
+     preserveAspectRatio="xMidYMid meet">
+
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="75%">
+      <stop offset="0%"   stop-color="#141428"/>
+      <stop offset="100%" stop-color="#07070d"/>
+    </radialGradient>
+
+    <style><![CDATA[
+      /* ——— полёт + свечение ——— */
+      #mover {
+        animation:
+          bounce 32s linear infinite,
+          glow   32s linear infinite;
+        will-change: transform, filter;
+      }
+
+      /* 5 отскоков × 3.2 с = 16 с
+         Поле движения: X ∈ [0,1100], Y ∈ [0,400]
+         Каждая точка — реальный угол/край экрана. */
+      @keyframes bounce {
+        0%   { transform: translate(0px,    200px); }  /* левый центр  */
+        20%  { transform: translate(1100px, 0px);   }  /* правый верх  */
+        40%  { transform: translate(550px,  400px); }  /* низ центр    */
+        60%  { transform: translate(0px,    0px);   }  /* левый верх   */
+        80%  { transform: translate(1100px, 400px); }  /* правый низ   */
+        100% { transform: translate(0px,    200px); }  /* левый центр  */
+      }
+
+      @keyframes glow {
+        0%,    19.99%  { filter: drop-shadow(0 0 16px rgba(55,118,171,.75));  }
+        20%,   39.99%  { filter: drop-shadow(0 0 16px rgba(248,152,32,.75));  }
+        40%,   59.99%  { filter: drop-shadow(0 0 16px rgba(0,89,156,.75));    }
+        60%,   79.99%  { filter: drop-shadow(0 0 16px rgba(0,166,81,.75));    }
+        80%,   100%    { filter: drop-shadow(0 0 16px rgba(119,123,180,.75)); }
+      }
+
+      /* ——— смена логотипа на каждом ударе ——— */
+      .logo {
+        animation-duration: 32s;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        animation-fill-mode: both;
+      }
+
+      #logo-python { animation-name: show-0; }
+      #logo-java   { animation-name: show-1; }
+      #logo-cpp    { animation-name: show-2; }
+      #logo-asm    { animation-name: show-3; }
+      #logo-php    { animation-name: show-4; }
+
+      @keyframes show-0 {
+        0%,   19.99%  { opacity: 1; }
+        20%,  100%    { opacity: 0; }
+      }
+      @keyframes show-1 {
+        0%,   19.99%  { opacity: 0; }
+        20%,  39.99%  { opacity: 1; }
+        40%,  100%    { opacity: 0; }
+      }
+      @keyframes show-2 {
+        0%,   39.99%  { opacity: 0; }
+        40%,  59.99%  { opacity: 1; }
+        60%,  100%    { opacity: 0; }
+      }
+      @keyframes show-3 {
+        0%,   59.99%  { opacity: 0; }
+        60%,  79.99%  { opacity: 1; }
+        80%,  100%    { opacity: 0; }
+      }
+      @keyframes show-4 {
+        0%,   79.99%  { opacity: 0; }
+        80%,  100%    { opacity: 1; }
+      }
+    ]]></style>
+  </defs>
+
+  <rect width="1200" height="500" fill="url(#bg)"/>
+
+  <g id="mover">
+
+    <!-- Python -->
+    <g class="logo" id="logo-python" transform="scale(2)">
+      <path fill="#3776AB" d="M25 2 C13 2 14 8 14 8 L14 16 L25 16 L25 19 L5 19
+                              C5 19 1 18 1 30 C1 42 4 41 4 41 L11 41 L11 32
+                              C11 32 10 26 18 26 L32 26 C32 26 39 26 39 19
+                              L39 10 C39 10 40 2 25 2 Z"/>
+      <circle fill="#fff" cx="19" cy="9" r="2"/>
+      <path fill="#FFD43B" d="M25 48 C37 48 36 42 36 42 L36 34 L25 34 L25 31 L45 31
+                              C45 31 49 32 49 20 C49 8 46 9 46 9 L39 9 L39 18
+                              C39 18 40 24 32 24 L18 24 C18 24 11 24 11 31 L11 40
+                              C11 40 10 48 25 48 Z"/>
+      <circle fill="#fff" cx="31" cy="41" r="2"/>
+    </g>
+
+    <!-- Java -->
+    <g class="logo" id="logo-java" transform="scale(2)">
+      <path d="M18 3 C15 7 21 9 18 14" stroke="#f89820" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M25 1 C22 5 28 7 25 12" stroke="#f89820" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path fill="#f89820" d="M9 20 L9 34 C9 40 15 43 24 43 C33 43 39 40 39 34 L39 20 Z"/>
+      <path d="M39 24 C46 24 46 33 39 33" stroke="#f89820" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="24" cy="46" rx="19" ry="2" fill="#f89820"/>
+    </g>
+
+    <!-- C++ -->
+    <g class="logo" id="logo-cpp" transform="scale(2)">
+      <polygon points="25,2 46,14 46,38 25,50 4,38 4,14" fill="#00599C"/>
+      <text x="25" y="33" text-anchor="middle"
+            font-family="Arial, Helvetica, sans-serif"
+            font-weight="700" font-size="15" fill="#fff">C++</text>
+    </g>
+
+    <!-- Assembler -->
+    <g class="logo" id="logo-asm" transform="scale(2)">
+      <g fill="#FFD43B">
+        <rect x="9"  y="0"  width="3" height="6" rx="1"/>
+        <rect x="16" y="0"  width="3" height="6" rx="1"/>
+        <rect x="23" y="0"  width="3" height="6" rx="1"/>
+        <rect x="30" y="0"  width="3" height="6" rx="1"/>
+        <rect x="37" y="0"  width="3" height="6" rx="1"/>
+        <rect x="9"  y="44" width="3" height="6" rx="1"/>
+        <rect x="16" y="44" width="3" height="6" rx="1"/>
+        <rect x="23" y="44" width="3" height="6" rx="1"/>
+        <rect x="30" y="44" width="3" height="6" rx="1"/>
+        <rect x="37" y="44" width="3" height="6" rx="1"/>
+        <rect x="0"  y="9"  width="6" height="3" rx="1"/>
+        <rect x="0"  y="16" width="6" height="3" rx="1"/>
+        <rect x="0"  y="23" width="6" height="3" rx="1"/>
+        <rect x="0"  y="30" width="6" height="3" rx="1"/>
+        <rect x="0"  y="37" width="6" height="3" rx="1"/>
+        <rect x="44" y="9"  width="6" height="3" rx="1"/>
+        <rect x="44" y="16" width="6" height="3" rx="1"/>
+        <rect x="44" y="23" width="6" height="3" rx="1"/>
+        <rect x="44" y="30" width="6" height="3" rx="1"/>
+        <rect x="44" y="37" width="6" height="3" rx="1"/>
+      </g>
+      <rect x="6" y="6" width="38" height="38" rx="5" fill="#00A651"/>
+      <rect x="6" y="6" width="38" height="38" rx="5" fill="none" stroke="#00C060" stroke-width="0.8"/>
+      <text x="25" y="33" text-anchor="middle"
+            font-family="Consolas, Menlo, 'Courier New', monospace"
+            font-weight="700" font-size="13" fill="#fff">ASM</text>
+    </g>
+
+    <!-- PHP -->
+    <g class="logo" id="logo-php" transform="scale(2)">
+      <ellipse cx="25" cy="25" rx="24" ry="18" fill="#777BB4"/>
+      <text x="25" y="31" text-anchor="middle"
+            font-family="Arial, Helvetica, sans-serif"
+            font-weight="900" font-style="italic"
+            font-size="16" fill="#fff">php</text>
+    </g>
+
+  </g>
+
+</svg>
