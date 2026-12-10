@@ -175,4 +175,4 @@
 
 </div>
 
-![Matrix animation](./matrix.gif)
+<img src="./2.svg" width="100%" alt="Python · Java · C++ · ASM · PHP">
